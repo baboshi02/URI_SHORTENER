@@ -1,5 +1,14 @@
+import URLForm from "./URLForm";
+
 function App() {
-  return <h1 className="text-red-400">Hello world</h1>;
+  return (
+    <main className="h-screen text-2xl flex flex-col">
+      <div className="bg-blue-400 p-2 ">URL Shortener</div>
+      <div className="grow bg-blue-200 flex justify-center items-center">
+        <URLForm />
+      </div>
+    </main>
+  );
 }
 
 export default App;

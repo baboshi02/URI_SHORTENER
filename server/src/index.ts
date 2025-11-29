@@ -4,9 +4,11 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import { getUrl, setUrl, urlExists } from "./services/converter";
 import bcrypt from "bcrypt";
+import cors from "cors";
 dotenv.config();
 const MONGO_URL = process.env.DATABASE_URL;
 
+//TODO: Make sure url doesn't constain escape characters
 mongoose
   .connect(MONGO_URL!)
   .then(() => console.log("Database connected successfully !!!"))
@@ -15,22 +17,25 @@ mongoose
   );
 const app = express();
 app.use(express.json());
+app.use(cors());
 const PORT = 3000;
+
 app.get("/:url", async (req, res) => {
   try {
     const url = req.params.url;
     if (!(await urlExists(url)))
       return res.status(400).json({ message: "Sorry url doesn't exist" });
     const response = await getUrl({ shortenedURL: url });
-    console.log("Response: ", response);
     return res.redirect(301, `https://www.${response!.originalURL}`);
   } catch (error) {
     res.status(400).json({ message: "There seems to be an error" });
     console.error(error);
   }
 });
+
 app.post("/", async (req, res) => {
   try {
+    console.log(req.body);
     const url: string | null = req.body.url;
     if (!url) throw new Error();
     const dot_index = url.indexOf(".");
