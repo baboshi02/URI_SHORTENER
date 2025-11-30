@@ -8,7 +8,6 @@ import cors from "cors";
 dotenv.config();
 const MONGO_URL = process.env.DATABASE_URL;
 
-//TODO: Make sure url doesn't constain escape characters
 mongoose
   .connect(MONGO_URL!)
   .then(() => console.log("Database connected successfully !!!"))
@@ -26,7 +25,9 @@ app.get("/:url", async (req, res) => {
     if (!(await urlExists(url)))
       return res.status(400).json({ message: "Sorry url doesn't exist" });
     const response = await getUrl({ shortenedURL: url });
-    return res.redirect(301, `https://www.${response!.originalURL}`);
+    return res
+      .status(200)
+      .json({ url: `https://www.${response!.originalURL}` });
   } catch (error) {
     res.status(400).json({ message: "There seems to be an error" });
     console.error(error);
@@ -45,7 +46,7 @@ app.post("/", async (req, res) => {
       return res.status(200).json({ url: url_found?.shortenedURL });
     }
     let hashed_url = await bcrypt.hash(url_body, 1);
-    hashed_url = hashed_url.slice(-5);
+    hashed_url = hashed_url.slice(-5).replace("/", "a").replace(".", "b");
     await setUrl(url_body, hashed_url);
     return res.status(200).json({ url: hashed_url });
   } catch (e) {
