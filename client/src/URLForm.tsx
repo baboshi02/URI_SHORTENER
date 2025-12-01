@@ -1,3 +1,4 @@
+import { Input } from "@heroui/input";
 import { useState, type FormEvent } from "react";
 
 const URLForm = () => {
@@ -20,19 +21,25 @@ const URLForm = () => {
     setUrlInput("");
   };
   return (
-    <div className="rounded-2xl flex flex-col gap-3 p-3 h-1/2 justify-between bg-blue-100 shadow">
-      <h1 className="bg-green-100">URL SHORTENER</h1>
-      <form onSubmit={onSubmit} className="flex flex-col">
-        <label htmlFor="url">Enter url in www.website.com form</label>
-        <input
-          type="text"
-          name="url"
-          value={urlInput}
-          onChange={(e) => setUrlInput(e.target.value)}
-          placeholder="URL"
-        />
-      </form>
-      {url && <a href={url}>{url}</a>}
+    <div className="rounded-2xl  flex overflow-hidden flex-col gap-3 text-center border border-[#121212]    h-1/2 justify-between bg-[#b0b0b0] shadow">
+      <h1 className="bg-[#444444] text-[#e0e0e0]">URL SHORTENER</h1>
+      <div className="flex flex-col gap-1">
+        <form onSubmit={onSubmit}>
+          <input
+            type="text"
+            name="url"
+            value={urlInput}
+            className="text-center bg-gray-200"
+            onChange={(e) => setUrlInput(e.target.value)}
+            placeholder="www.website.com"
+          />
+        </form>
+        {url && (
+          <a className="bg-gray-300 p-1.5" href={url}>
+            {url}
+          </a>
+        )}
+      </div>
     </div>
   );
 };
